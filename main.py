@@ -1,5 +1,6 @@
 import asyncio
 from collections import deque
+import os
 import re
 import time
 import discord
@@ -14,9 +15,9 @@ try:
 except ImportError:
     SPOTIPY_AVAILABLE = False
 
-DISCORD_TOKEN = "DISCORD TOKEN"
-SPOTIFY_CLIENT_ID = ""
-SPOTIFY_CLIENT_SECRET = ""
+DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "")
+SPOTIFY_CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID", "")
+SPOTIFY_CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET", "")
 
 sp = None
 if SPOTIPY_AVAILABLE and SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET:
@@ -608,4 +609,6 @@ async def stop_slash(interaction: discord.Interaction):
         await interaction.response.send_message("❌ O bot não está em um canal de voz.", ephemeral=True)
 
 if __name__ == "__main__":
-    bot.run('DISCORD TOKEN AQUI')
+    if not DISCORD_TOKEN:
+        raise SystemExit("Defina a variável de ambiente DISCORD_TOKEN antes de iniciar o bot.")
+    bot.run(DISCORD_TOKEN)

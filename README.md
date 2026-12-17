@@ -1,75 +1,88 @@
 # 0800 Beats
 
-Bot de música para Discord desenvolvido em Python.
+Bot de música para Discord em Python. Toca músicas do YouTube (por link ou busca) e de links do Spotify, com fila, histórico e controles por botões.
 
-A ideia do projeto é oferecer uma opção gratuita para reproduzir músicas no Discord, sem depender de bots com funcionalidades pagas.
+O objetivo é ser uma alternativa gratuita aos bots de música pagos: roda no seu próprio servidor e usa apenas bibliotecas abertas.
 
 ## Funcionalidades
 
 - Reprodução de músicas do YouTube por link ou pesquisa.
 - Suporte a links de músicas, álbuns e playlists do Spotify.
-- Fila de reprodução.
-- Histórico de músicas.
-- Pausar e retomar músicas.
-- Avançar ou voltar músicas.
-- Repetir a música atual.
-- Controle de volume de 0% a 150%.
-- Iniciar músicas a partir de um tempo específico.
-- Mostrar a música atual e o progresso da reprodução.
-- Botões para controlar a música diretamente pelo Discord.
-- Comandos tradicionais e Slash Commands.
-- Filas independentes para cada servidor.
+- Fila de reprodução e histórico de músicas.
+- Pausar, retomar, avançar e voltar.
+- Repetir a música atual (loop).
+- Volume de 0% a 150%.
+- Iniciar uma música a partir de um tempo específico.
+- Barra de progresso com o tempo atual e o total.
+- Botões para controlar a música direto pelo Discord.
+- Comandos tradicionais (`!comando`) e Slash Commands (`/comando`).
+- Fila independente para cada servidor.
 
 ## Comandos
 
 | Comando | Função |
 |---|---|
-| `!play` | Tocar uma música |
+| `!play` | Tocar uma música (ou adicionar à fila) |
 | `!pausar` | Pausar |
 | `!retomar` | Retomar |
-| `!avancar` | Pular música |
+| `!avancar` | Pular para a próxima |
 | `!voltar` | Voltar para a música anterior |
-| `!loop` | Ativar ou desativar repetição |
-| `!volume` | Alterar volume |
-| `!np` | Mostrar música atual |
+| `!loop` | Ativar ou desativar a repetição |
+| `!volume` | Alterar o volume (0 a 150) |
+| `!np` | Mostrar a música atual e o progresso |
 | `!parar` | Parar e desconectar |
 
-Todos os comandos também podem ser utilizados com `/`.
+Todos os comandos também funcionam com `/`.
 
-## Tecnologias
+## Requisitos
 
-- Python
-- discord.py
-- yt-dlp
-- FFmpeg
-- aiohttp
-- Spotipy
+- Python 3.10 ou superior
+- [FFmpeg](https://ffmpeg.org/download.html) instalado e disponível no `PATH`
 
 ## Como executar
-
-É necessário ter Python 3.10 ou superior e FFmpeg instalado.
 
 Clone o repositório:
 
 ```bash
-git clone https://github.com/SEU_USUARIO/0800-beats.git
-cd 0800-beats
+git clone https://github.com/Vinicius-gcr/discord-music-bot.git
+cd discord-music-bot
 ```
 
 Instale as dependências:
 
 ```bash
-pip install discord.py yt-dlp aiohttp spotipy
+pip install -r requirements.txt
 ```
 
-Configure o token do bot na variável de ambiente `DISCORD_TOKEN`.
+Crie um bot no [Discord Developer Portal](https://discord.com/developers/applications) e copie o token. Depois defina as variáveis de ambiente:
 
-Execute o projeto:
+| Variável | Obrigatória | Descrição |
+|---|---|---|
+| `DISCORD_TOKEN` | Sim | Token do bot |
+| `SPOTIFY_CLIENT_ID` | Não | ID da aplicação Spotify (para usar a API oficial) |
+| `SPOTIFY_CLIENT_SECRET` | Não | Secret da aplicação Spotify |
+
+Linux/macOS:
 
 ```bash
-python music.py
+export DISCORD_TOKEN="seu_token_aqui"
+python main.py
+```
+
+Windows (PowerShell):
+
+```powershell
+$env:DISCORD_TOKEN="seu_token_aqui"
+python main.py
 ```
 
 ## Spotify
 
-A integração com a API do Spotify é opcional. Sem as credenciais, o bot utiliza o oEmbed para obter informações dos links.
+A integração com a API do Spotify é opcional. Sem as credenciais, o bot usa o endpoint público de oEmbed do Spotify para obter os dados dos links.
+
+## Estrutura
+
+```
+main.py            # código do bot: comandos, player, fila e integração Spotify
+requirements.txt   # dependências
+```
