@@ -1,88 +1,83 @@
 # 0800 Beats
 
-Bot de música para Discord em Python. Toca músicas do YouTube (por link ou busca) e de links do Spotify, com fila, histórico e controles por botões.
+Music bot for Discord, written in Python. It plays tracks from YouTube by link or search and from Spotify links, with a queue, history and button controls.
 
-O objetivo é ser uma alternativa gratuita aos bots de música pagos: roda no seu próprio servidor e usa apenas bibliotecas abertas.
+The point of the project is to be a free option instead of paid music bots. It runs on hardware you control and only uses open libraries.
 
-## Funcionalidades
+## Features
 
-- Reprodução de músicas do YouTube por link ou pesquisa.
-- Suporte a links de músicas, álbuns e playlists do Spotify.
-- Fila de reprodução e histórico de músicas.
-- Pausar, retomar, avançar e voltar.
-- Repetir a música atual (loop).
-- Volume de 0% a 150%.
-- Iniciar uma música a partir de um tempo específico.
-- Barra de progresso com o tempo atual e o total.
-- Botões para controlar a música direto pelo Discord.
-- Comandos tradicionais (`!comando`) e Slash Commands (`/comando`).
-- Fila independente para cada servidor.
+- YouTube playback by link or search.
+- Spotify links for tracks, albums and playlists.
+- Queue and play history.
+- Pause, resume, skip and go back.
+- Loop the current track.
+- Volume from 0% to 150%.
+- Start a track at a given timestamp.
+- Progress bar with elapsed and total time.
+- Buttons to control playback inside Discord.
+- Prefix commands (`!command`) and slash commands (`/command`).
+- One queue per server.
 
-## Comandos
+## Commands
 
-| Comando | Função |
+| Command | What it does |
 |---|---|
-| `!play` | Tocar uma música (ou adicionar à fila) |
-| `!pausar` | Pausar |
-| `!retomar` | Retomar |
-| `!avancar` | Pular para a próxima |
-| `!voltar` | Voltar para a música anterior |
-| `!loop` | Ativar ou desativar a repetição |
-| `!volume` | Alterar o volume (0 a 150) |
-| `!np` | Mostrar a música atual e o progresso |
-| `!parar` | Parar e desconectar |
+| `!play` | Play a track or add it to the queue |
+| `!pausar` / `!pause` | Pause |
+| `!retomar` / `!resume` | Resume |
+| `!avancar` / `!skip` | Next track |
+| `!voltar` / `!back` | Previous track |
+| `!loop` | Toggle loop |
+| `!volume` | Set volume, 0 to 150 |
+| `!np` | Show the current track and progress |
+| `!parar` / `!stop` | Stop and disconnect |
 
-Todos os comandos também funcionam com `/`.
+Every command also works with `/`. Aliases are in the code next to each handler.
 
-## Requisitos
+## Requirements
 
-- Python 3.10 ou superior
-- [FFmpeg](https://ffmpeg.org/download.html) instalado e disponível no `PATH`
+- Python 3.10 or newer
+- [FFmpeg](https://ffmpeg.org/download.html) installed and on your `PATH`
 
-## Como executar
+## Running it
 
-Clone o repositório:
+Create a bot in the [Discord Developer Portal](https://discord.com/developers/applications) and copy its token.
 
 ```bash
 git clone https://github.com/Vinicius-gcr/discord-music-bot.git
 cd discord-music-bot
-```
-
-Instale as dependências:
-
-```bash
 pip install -r requirements.txt
 ```
 
-Crie um bot no [Discord Developer Portal](https://discord.com/developers/applications) e copie o token. Depois defina as variáveis de ambiente:
+Environment variables:
 
-| Variável | Obrigatória | Descrição |
+| Variable | Required | Description |
 |---|---|---|
-| `DISCORD_TOKEN` | Sim | Token do bot |
-| `SPOTIFY_CLIENT_ID` | Não | ID da aplicação Spotify (para usar a API oficial) |
-| `SPOTIFY_CLIENT_SECRET` | Não | Secret da aplicação Spotify |
+| `DISCORD_TOKEN` | Yes | Bot token |
+| `SPOTIFY_CLIENT_ID` | No | Spotify app ID, needed for the official API |
+| `SPOTIFY_CLIENT_SECRET` | No | Spotify app secret |
 
-Linux/macOS:
+Linux and macOS:
 
 ```bash
-export DISCORD_TOKEN="seu_token_aqui"
+export DISCORD_TOKEN="your_token"
 python main.py
 ```
 
-Windows (PowerShell):
+Windows PowerShell:
 
 ```powershell
-$env:DISCORD_TOKEN="seu_token_aqui"
+$env:DISCORD_TOKEN="your_token"
 python main.py
 ```
 
 ## Spotify
 
-A integração com a API do Spotify é opcional. Sem as credenciais, o bot usa o endpoint público de oEmbed do Spotify para obter os dados dos links.
+The Spotify API is optional. Without credentials the bot reads track data from Spotify's public oEmbed endpoint.
 
-## Estrutura
+## Files
 
 ```
-main.py            # código do bot: comandos, player, fila e integração Spotify
-requirements.txt   # dependências
+main.py            # commands, player, queue and Spotify handling
+requirements.txt   # dependencies
 ```
